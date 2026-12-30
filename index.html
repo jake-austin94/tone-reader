@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tone Reader</title>
+<meta name="description" content="See how you sound: emotion, pitch, loudness, pace and hero words, read from your video and exported as a finished reel.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='15' fill='%23FFC229'/><path d='M8 14q2-3 4 0M20 14q2-3 4 0M9 19h14q-1 7-7 7t-7-7' fill='none' stroke='%2317181a' stroke-width='2.4' stroke-linecap='round'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar"><strong>Tone Reader</strong><button id="again" class="link" hidden>Start again</button></header>
+<main>
+  <section id="start" class="start">
+    <div class="intro">
+      <h1>See how you sound</h1>
+      <p class="lead">Drop in a video and get your emotion, pitch, pace and hero words on screen, ready to post.</p>
+      <div class="actions"><button id="choose" class="primary">Choose a video</button><button id="camera" class="link">Use my camera ›</button></div>
+      <input id="file" type="file" accept="video/*,audio/*,.mov,.mp4,.webm" hidden>
+      <p class="small">Your video stays on this device. Live captions on camera use your browser's own speech service, which may send sound to Google or Apple.</p>
+    </div>
+    <figure><canvas id="demo" width="1080" height="1920" role="img" aria-label="Moving example of the finished reel layout"></canvas><figcaption class="small">Example with made-up readings</figcaption></figure>
+  </section>
+
+  <section id="busy" class="busy" hidden aria-live="polite">
+    <h2 id="busyTitle">Reading your video</h2>
+    <ol id="steps"></ol>
+    <button id="stopBusy" class="link">Cancel</button>
+  </section>
+
+  <section id="work" class="work" hidden>
+    <div class="stage">
+      <div class="seg" role="group" aria-label="Video shape"><button data-format="vertical" aria-pressed="true">Vertical</button><button data-format="wide" aria-pressed="false">Widescreen</button></div>
+      <canvas id="view" width="1080" height="1920" role="img" aria-label="Preview of the finished video"></canvas>
+      <div id="player" class="player"><button id="play" class="round" aria-label="Play"></button><input id="seek" type="range" min="0" max="1" step="0.01" value="0" aria-label="Position in video"><span id="clock" class="small">0:00</span></div>
+      <div id="recbar" class="player" hidden><button id="rec" class="primary">Record</button><span id="recclock" class="small" aria-live="off"></span></div>
+      <p id="note" class="notice" role="status" hidden></p>
+    </div>
+    <div class="side">
+      <label class="field" for="hook">Hook at the top<textarea id="hook" rows="2" maxlength="110" placeholder="Watch what my voice does here"></textarea></label>
+      <div id="editor">
+        <div class="export"><button id="export" class="primary">Export vertical video</button><progress id="prog" max="1" value="0" hidden aria-label="Export progress"></progress><p id="exportNote" class="small" role="status"></p></div>
+        <h2>Phrases</h2>
+        <p class="small">Tap a word to make it the hero. Change anything that reads wrong.</p>
+        <div id="phrases"></div>
+      </div>
+      <fieldset class="look"><legend>Look</legend>
+        <label><input type="checkbox" id="cards" checked> Pitch and spectrum cards</label>
+        <label><input type="checkbox" id="captions" checked> Captions</label>
+        <label><input type="checkbox" id="dark"> Dark panel</label>
+        <label><input type="checkbox" id="safe" checked> Leave room for Instagram's buttons</label>
+      </fieldset>
+    </div>
+  </section>
+  <video id="video" playsinline preload="auto"></video>
+</main>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
